@@ -1,0 +1,1 @@
+export default { i18n: { locales: ['fr','en'], defaultLocale: process.env.NEXT_PUBLIC_DEFAULT_LOCALE || 'fr' } }

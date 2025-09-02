@@ -1,0 +1,2 @@
+'use client'
+export default function ConnectPage(){return (<div className='space-y-4'><h1 className='text-2xl font-semibold'>Connecte tes données</h1><div className='card p-4 space-y-3'><p>Liens possibles depuis le web :</p><ul className='list-disc pl-5'><li>Strava</li><li>Import CSV manuel</li></ul><a href='/api/strava/connect' className='btn-primary w-fit'>Connecter Strava (démo)</a></div><p className='text-sm opacity-70'>Apple Health / Google Fit → via app native (Capacitor).</p></div>)}

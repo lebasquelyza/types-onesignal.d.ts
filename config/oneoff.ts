@@ -1,0 +1,1 @@
+export const oneOff={label:'Séance réelle (unique)',amount:40,currency:'EUR',priceId:'price_1S2XT0HUeeUaXOMd1MYnNWCe'}

@@ -1,0 +1,1 @@
+export type Pack={id:string;name:string;description:string;priceId?:string;price?:number;currency?:string}

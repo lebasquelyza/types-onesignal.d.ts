@@ -1,0 +1,4 @@
+'use client'
+import { useState } from 'react'
+function bmi(w:number,hc:number){const h=hc/100;return +(w/(h*h)).toFixed(1)}
+export default function BMI(){const [h,setH]=useState(175);const [w,setW]=useState(70);const v=bmi(w,h);return (<div className='max-w-md card p-6 space-y-3'><h1 className='text-2xl font-semibold'>Calculateur d\'IMC</h1><div className='grid grid-cols-2 gap-2'><input type='number' className='border p-2 rounded' value={h} onChange={e=>setH(+e.target.value)}/><input type='number' className='border p-2 rounded' value={w} onChange={e=>setW(+e.target.value)}/></div><div className='text-xl'>IMC : <strong>{v}</strong></div></div>)}

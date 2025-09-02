@@ -1,0 +1,5 @@
+'use client'
+import { useState } from 'react'
+import { supabase } from '@/lib/supabaseClient'
+import { useRouter } from 'next/navigation'
+export default function LoginPage(){const [email,setEmail]=useState('');const [password,setPassword]=useState('');const r=useRouter();async function onSubmit(e:any){e.preventDefault();const {data,error}=await supabase.auth.signInWithPassword({email,password});if(error){alert(error.message);return}localStorage.setItem('first_name',(data.user?.user_metadata?.first_name||''));r.push('/dashboard')}return (<div className='max-w-md mx-auto card p-6'><h1 className='text-2xl font-semibold mb-4'>Se connecter</h1><form onSubmit={onSubmit} className='space-y-3'><input className='w-full border p-2 rounded' placeholder='Email' value={email} onChange={e=>setEmail(e.target.value)}/><input type='password' className='w-full border p-2 rounded' placeholder='Mot de passe' value={password} onChange={e=>setPassword(e.target.value)}/><button className='btn-primary w-full' type='submit'>Connexion</button></form><p className='mt-3 text-sm'>Pas de compte ? <a href='/register' className='link'>Créer un compte</a></p></div>) }

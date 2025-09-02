@@ -1,0 +1,6 @@
+'use client'
+import { useEffect, useState } from 'react'
+import { supabase } from '@/lib/supabaseClient'
+const order=['basic','plus','premium'] as const
+function meets(minPlan:string,current?:string){const a=order.indexOf(current as any);const b=order.indexOf(minPlan as any);return a>=b}
+export function PlanGate({minPlan,children}:{minPlan:'basic'|'plus'|'premium',children:React.ReactNode}){const [ok,setOk]=useState<boolean|null>(null);useEffect(()=>{(async()=>{const {data:s}=await supabase.auth.getSession();const t=s.session?.access_token;if(!t){setOk(false as any);return}const r=await fetch('/api/profile',{headers:{Authorization:`Bearer ${t}`}});const p=await r.json();setOk(r.ok && meets(minPlan,p.current_plan||'basic'))})()},[minPlan]);if(ok===null)return <div className='card p-4'>Chargement...</div>;return ok?<>{children}</>:<div className='card p-6 space-y-2'><h3 className='text-lg font-semibold'>Contenu réservé</h3><p>Disponible avec le plan <strong>{minPlan.toUpperCase()}</strong> ou supérieur.</p><a href='/pricing' className='btn-primary w-fit'>Voir les offres</a></div>}

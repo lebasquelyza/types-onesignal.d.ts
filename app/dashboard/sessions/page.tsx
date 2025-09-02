@@ -1,0 +1,4 @@
+'use client'
+import { useEffect, useState } from 'react'
+type Session={id:string;date:string;title:string;notes?:string}
+export default function SessionsPage(){const [sessions,setSessions]=useState<Session[]>([]);useEffect(()=>{setSessions(JSON.parse(localStorage.getItem('sessions')||'[]'))},[]);return (<div className='space-y-4'><h1 className='text-2xl font-semibold'>Tes séances</h1><ul className='space-y-2'>{sessions.map(s=>(<li key={s.id} className='card p-3 flex justify-between'><div><div className='font-medium'>{s.title}</div><div className='text-sm opacity-70'>{new Date(s.date).toLocaleString()}</div></div><button className='btn'>Détails</button></li>))}{sessions.length===0&&<p>Aucune séance pour le moment.</p>}</ul></div>)}

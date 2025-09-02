@@ -1,0 +1,5 @@
+'use client'
+import { useEffect,useState } from 'react'
+import { LineChart,Line,XAxis,YAxis,Tooltip,CartesianGrid,ResponsiveContainer } from 'recharts'
+type Entry={date:string;distance_km?:number;time_min?:number}
+export default function Progress(){const [data,setData]=useState<Entry[]>([]);useEffect(()=>{setData(JSON.parse(localStorage.getItem('progress')||'[]'))},[]);function addMock(){const e:Entry={date:new Date().toISOString(),distance_km:Math.round(Math.random()*10),time_min:30+Math.round(Math.random()*30)};const next=[...data,e];setData(next);localStorage.setItem('progress',JSON.stringify(next))}return (<div className='space-y-4'><h1 className='text-2xl font-semibold'>Suivi des progrès</h1><button className='btn-primary' onClick={addMock}>Ajouter un exemple</button><div className='card p-4 h-80'><ResponsiveContainer width='100%' height='100%'><LineChart data={data}><CartesianGrid strokeDasharray='3 3'/><XAxis dataKey='date' tickFormatter={(v)=>new Date(v).toLocaleDateString()}/><YAxis/><Tooltip labelFormatter={(v)=>new Date(v).toLocaleString()}/><Line type='monotone' dataKey='distance_km' strokeWidth={2}/></LineChart></ResponsiveContainer></div></div>)}
