@@ -1,8 +1,0 @@
-{
-  "version": 3,
-  "sources": ["../../../../../../Users/lebasque/Desktop/files-fitness-app-v3/netlify/functions/ping.js"],
-  "sourceRoot": "/var/folders/br/v64gp03575j6q52nrzj1yk580000gn/T/tmp-65359-rZxPs8pXK534",
-  "sourcesContent": ["exports.handler=async()=>({statusCode:200,body:'pong'})\n"],
-  "mappings": ";;;AAAA,QAAQ,UAAQ,aAAU,EAAC,YAAW,KAAI,MAAK,OAAM;",
-  "names": []
-}

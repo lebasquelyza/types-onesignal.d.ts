@@ -1,8 +1,0 @@
-{
-  "version": 3,
-  "sources": ["../../../../../../Users/lebasque/Desktop/files-fitness-app-v3/netlify/functions/motivation-cron.ts"],
-  "sourceRoot": "/var/folders/br/v64gp03575j6q52nrzj1yk580000gn/T/tmp-65359-bq812qp3jNDH",
-  "sourcesContent": ["export const handler=async()=>{const appId=process.env.NEXT_PUBLIC_ONESIGNAL_APP_ID;const key=process.env.ONESIGNAL_REST_API_KEY;if(!appId||!key)return{statusCode:200,body:'OneSignal non configur\u00E9'};await fetch('https://onesignal.com/api/v1/notifications',{method:'POST',headers:{'Content-Type':'application/json; charset=utf-8','Authorization':`Basic ${key}`},body:JSON.stringify({app_id:appId,included_segments:['All'],headings:{en:'Time to move!',fr:\"C'est l'heure de bouger !\"},contents:{en:'Short session today?',fr:'Une petite s\u00E9ance aujourd\\'hui ?'}})});return{statusCode:200,body:'ok'}}"],
-  "mappings": ";;;;;;;;;;;;;;;;;;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAO,IAAM,UAAQ,YAAS;AAAC,QAAM,QAAM,QAAQ,IAAI;AAA6B,QAAM,MAAI,QAAQ,IAAI;AAAuB,MAAG,CAAC,SAAO,CAAC,IAAI,QAAM,EAAC,YAAW,KAAI,MAAK,6BAAyB;AAAE,QAAM,MAAM,8CAA6C,EAAC,QAAO,QAAO,SAAQ,EAAC,gBAAe,mCAAkC,iBAAgB,SAAS,GAAG,GAAE,GAAE,MAAK,KAAK,UAAU,EAAC,QAAO,OAAM,mBAAkB,CAAC,KAAK,GAAE,UAAS,EAAC,IAAG,iBAAgB,IAAG,4BAA2B,GAAE,UAAS,EAAC,IAAG,wBAAuB,IAAG,qCAAkC,EAAC,CAAC,EAAC,CAAC;AAAE,SAAM,EAAC,YAAW,KAAI,MAAK,KAAI;AAAC;",
-  "names": []
-}
